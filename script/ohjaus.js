@@ -1,14 +1,20 @@
 const tekstitOnOff = document.getElementById('tekstitOnOff');
 const tekstitkentta = document.getElementById('tekstit');
+const etuala = document.getElementById('etuala');
+const etualaMob = document.getElementById('etuala_mob');
 let tekstitNakyvissa = true;
 
 tekstitOnOff.addEventListener('click', () => {
     if (tekstitNakyvissa) {
         tekstitkentta.style.opacity = '0';
-        tekstitOnOff.textContent = 'Näytä tekstit';
+        tekstitOnOff.textContent = 'Näytä etuala';
+        etuala.style.display = "none";
+        etualaMob.style.display = "none";
     } else {
         tekstitkentta.style.opacity = '1';
-        tekstitOnOff.textContent = 'Piilota tekstit';
+        tekstitOnOff.textContent = 'Piilota etuala';
+        etuala.style.display = "block";
+        etualaMob.style.display = "block";
     }
     tekstitNakyvissa = !tekstitNakyvissa;
 });
