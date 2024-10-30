@@ -78,12 +78,20 @@ function lumuhiutaleAnimaatio() {
   requestAnimationFrame(lumuhiutaleAnimaatio);
 }
 
+function suurennaNapit(button) {
+  button.style.transform = "scale(1.3)";
+  setTimeout(() => {
+    button.style.transform = "scale(1)";
+  }, 100);
+}
+
 document.getElementById('lisaaHiutaleita').addEventListener('click', () => {
   if (hiutaleLkm + 50 <= maxHiutaleet) {
     for (let i = 0; i < 50; i++) {
       hiutaleTaulukko.push(alustus());
     }
     hiutaleLkm += 50;
+    suurennaNapit(document.getElementById('lisaaHiutaleita'));
   }
 });
 
@@ -91,6 +99,7 @@ document.getElementById('vahennaHiutaleita').addEventListener('click', () => {
   if (hiutaleLkm - 50 >= minimiHiutaleet) {
     hiutaleTaulukko.splice(0, 50);
     hiutaleLkm -= 50;
+    suurennaNapit(document.getElementById('vahennaHiutaleita'));
   }
 });
 
