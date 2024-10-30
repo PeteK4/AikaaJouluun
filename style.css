@@ -1,0 +1,198 @@
+body {
+    font-family: Arial, sans-serif;
+    color: #fff;
+    text-align: center;
+    height: 80vh;
+    z-index: 0; 
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+#tausta {
+    display: block;
+    position: fixed; 
+    top: 0;
+    left: 0;
+    z-index: 1; 
+    width: 210vh; 
+    height: 100vh; 
+    background-size: cover; 
+    background-repeat: no-repeat;
+}
+
+#tausta_mob {
+    display: none;
+    position: fixed; 
+    top: 0;
+    left: 0;
+    z-index: 1; 
+    width: 210vh; 
+    height: 100vh; 
+    background-size: cover; 
+    background-repeat: no-repeat;
+}
+
+#lumiCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 2; 
+    pointer-events: none;
+}
+
+#etuala {
+    position: fixed; 
+    top: 10;
+    left: 0;
+    z-index: 3; 
+    width: 210vh; 
+    height: 100vh; 
+    background-size: cover; 
+    background-repeat: no-repeat;
+}
+
+#etuala_mob {
+    display: none; 
+    position: fixed; 
+    top: 0;
+    left: 0; 
+    width: 91vh;
+    height: 100vh; 
+    z-index: 3;
+    background-size: cover; 
+    background-repeat: no-repeat; 
+}
+
+#planeetta {
+    display:none; 
+    position:fixed;
+    top:0;
+    left:0;
+    z-index: 4;
+    width:100vw;
+    height:100vh;
+    background-image:url('./kuva/planeetta.webp');
+    background-size:cover;
+    background-repeat:no-repeat;
+    background-position:center;
+}
+
+.container-1,
+.container-2,
+.container-3,
+#valiLause,
+#hyvaaJoulua {
+    position: relative;
+    z-index: 3; 
+}
+
+.container-1 {
+    margin-top: 100px !important;
+    font-size: 6em;
+    text-shadow: 0px 0px 22px white;
+}
+
+.container-2 {
+    font-size: 4em;
+    text-shadow: 0px 0px 12px white;
+}
+
+.container-3 {
+    font-size: 2em;
+    text-shadow: 0px 0px 8px white;
+}
+
+#hyvaaJoulua {
+    font-size: 1.2em;
+}
+
+#valiLause {
+    font-size: 1.2em;
+    text-shadow: 0px 0px 6px white;
+}
+
+.space {
+    display: none;
+}
+
+#lumiA {
+    animation: rotate 20s linear infinite;
+}     
+
+#lumiB {
+    animation: rotate 10s linear infinite;
+}
+
+#lumiC {
+    animation: rotate 2s linear infinite;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 992px) {
+
+    body {
+        margin-top: 150px !important;
+        height: 75vh;
+    }
+
+    #tausta_mob {
+        display: block;
+    }
+    
+    #etuala {
+        display: none;
+    }
+
+    #etuala_mob {
+        display: block; 
+    }
+
+    .container-1 {
+        margin-top: -50px !important;
+        font-size: 2.5em;
+    }
+    
+    .container-2 {
+        font-size: 4em; 
+    }
+    
+    .container-3 {
+        font-size: 2em;
+    }
+
+    .space {
+        display: block;
+    }   
+}
+
+@media (min-width: 1921px) {
+
+    .container-1 {
+        margin-top: 200px;
+        font-size: 10em;
+    }
+    
+    .container-2 {
+        font-size: 8em; 
+    }
+    
+    .container-3 {
+        font-size: 4em;
+    }
+    
+    #valiLause {
+        font-size: 1.8em;
+    }
+}

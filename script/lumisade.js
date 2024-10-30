@@ -1,0 +1,79 @@
+const hiutaleLkm = 55;
+const hiutaleKuva = new Image();
+hiutaleKuva.src = "./kuva/lumihiutale.webp";
+
+const canvas = document.getElementById("lumiCanvas");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let hiutaleKokoSkaalaus = 1;
+
+function asetaHiutaleKoko() {
+  if (window.innerWidth > 1920) {
+    hiutaleKokoSkaalaus = 2; 
+  } else if (window.innerWidth > 1080) {
+    hiutaleKokoSkaalaus = 1.5;
+  } else { 
+    hiutaleKokoSkaalaus = 1; 
+  }
+}
+
+asetaHiutaleKoko();
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  asetaHiutaleKoko();
+});
+
+const hiutaleTaulukko = Array.from({ length: hiutaleLkm }, () => alustus());
+
+function alustus() {
+  return {
+    x: Math.random() * canvas.width,
+    y: Math.random() * -canvas.height,
+    Y_nopeus: 1 + Math.random() * 3,
+    X_huojuntaNopeus: Math.random() * 0.01,
+    X_huojuntaKoko: Math.random() * 2,
+    hiutaleKoko: (20 + Math.random() * 35) * hiutaleKokoSkaalaus,
+    rotaatio: Math.random() * 360,
+    rotaatioNopeus: Math.random() * 3 - 1.5
+  };
+}
+
+function lumuhiutaleAnimaatio() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  hiutaleTaulukko.forEach((hiutale) => {
+    hiutale.y += hiutale.Y_nopeus;
+    hiutale.x += Math.sin(hiutale.y * hiutale.X_huojuntaNopeus) * hiutale.X_huojuntaKoko;
+    hiutale.rotaatio += hiutale.rotaatioNopeus;
+
+    if (hiutale.y > canvas.height) {
+      hiutale.x = Math.random() * canvas.width;
+      hiutale.y = -hiutale.hiutaleKoko;
+      hiutale.Y_nopeus = 1 + Math.random() * 3;
+      hiutale.X_huojuntaNopeus = Math.random() * 0.01;
+      hiutale.X_huojuntaKoko = Math.random() * 2;
+      hiutale.rotaatio = Math.random() * 360;
+      hiutale.rotaatioNopeus = Math.random() * 3 - 1.5;
+      hiutale.hiutaleKoko = (20 + Math.random() * 35) * hiutaleKokoSkaalaus;
+    }
+
+    ctx.save();
+    ctx.translate(hiutale.x + hiutale.hiutaleKoko / 2, hiutale.y + hiutale.hiutaleKoko / 2);
+    ctx.rotate((hiutale.rotaatio * Math.PI) / 180);
+    ctx.drawImage(
+      hiutaleKuva,
+      -hiutale.hiutaleKoko / 2,
+      -hiutale.hiutaleKoko / 2,
+      hiutale.hiutaleKoko,
+      hiutale.hiutaleKoko
+    );
+    ctx.restore();
+  });
+
+  requestAnimationFrame(lumuhiutaleAnimaatio);
+}
+
+hiutaleKuva.onload = lumuhiutaleAnimaatio;
