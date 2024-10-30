@@ -1,6 +1,6 @@
-let hiutaleLkm = 60;  // Hiutaleiden alkuperäinen määrä
-const maksimiHiutaleet = 2010;  // Maksimimäärä
-const minimiHiutaleet = 10;    // Minimimäärä
+let hiutaleLkm = 60;
+const maxHiutaleet = 2010;
+const minimiHiutaleet = 10;
 const hiutaleKuva = new Image();
 hiutaleKuva.src = "./kuva/lumihiutale.webp";
 
@@ -78,9 +78,8 @@ function lumuhiutaleAnimaatio() {
   requestAnimationFrame(lumuhiutaleAnimaatio);
 }
 
-// Napin toiminnot hiutaleiden lisäämiseksi tai vähentämiseksi
 document.getElementById('lisaaHiutaleita').addEventListener('click', () => {
-  if (hiutaleLkm + 50 <= maksimiHiutaleet) {
+  if (hiutaleLkm + 50 <= maxHiutaleet) {
     for (let i = 0; i < 50; i++) {
       hiutaleTaulukko.push(alustus());
     }
@@ -90,7 +89,7 @@ document.getElementById('lisaaHiutaleita').addEventListener('click', () => {
 
 document.getElementById('vahennaHiutaleita').addEventListener('click', () => {
   if (hiutaleLkm - 50 >= minimiHiutaleet) {
-    hiutaleTaulukko.splice(0, 50); // Poistetaan taulukon ensimmäiset 50 hiutaletta
+    hiutaleTaulukko.splice(0, 50);
     hiutaleLkm -= 50;
   }
 });
