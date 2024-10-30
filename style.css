@@ -111,7 +111,7 @@ body {
 }
 
 #valiLause {
-    font-size: 1.2em;
+    font-size: .6em;
     text-shadow: 0px 0px 6px white;
 }
 
@@ -139,6 +139,68 @@ body {
         transform: rotate(360deg);
     }
 }
+
+#tekstitOnOff {
+    display: block;
+    width: 100px;
+    height: 20px;                 
+    background-color: rgb(175, 0, 88);  
+    color: white;            
+    text-align: center;
+    position: fixed;
+    bottom: 10px;           
+    right: 10px;            
+    z-index: 5;            
+    border: none;
+    border-radius: 15px 15px;
+    font-size: 12px;
+}
+
+#nappiTausta {
+    display: block;
+    position: fixed;
+    bottom: 10px;           
+    right: 10px; 
+    width: 280px;
+    height: 20px; 
+    padding-left: 12px;                
+    background-color: rgb(2, 36, 75); 
+    color: white;            
+    text-align: center;    
+    z-index: 4;            
+    border: none;
+    border-radius: 15px 15px;
+    font-size: 11px;
+    text-align: left;
+}
+
+#lisaaHiutaleita,
+#vahennaHiutaleita {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 22px;
+    height: 22px;
+    background-color: rgb(175, 0, 88);  
+    color: white;            
+    font-size: 24px;
+    text-align: center;
+    position: fixed;
+    bottom: 10px;
+    z-index: 5;
+    border: none;
+    border-radius: 50%;
+}
+
+#lisaaHiutaleita {
+    right: 175px;   
+}
+
+#vahennaHiutaleita {
+    right: 130px;   
+}
+
+
 
 @media (max-width: 992px) {
 

@@ -1,4 +1,6 @@
-const hiutaleLkm = 55;
+let hiutaleLkm = 60;  // Hiutaleiden alkuperäinen määrä
+const maksimiHiutaleet = 2010;  // Maksimimäärä
+const minimiHiutaleet = 10;    // Minimimäärä
 const hiutaleKuva = new Image();
 hiutaleKuva.src = "./kuva/lumihiutale.webp";
 
@@ -26,7 +28,7 @@ window.addEventListener("resize", () => {
   asetaHiutaleKoko();
 });
 
-const hiutaleTaulukko = Array.from({ length: hiutaleLkm }, () => alustus());
+let hiutaleTaulukko = Array.from({ length: hiutaleLkm }, () => alustus());
 
 function alustus() {
   return {
@@ -75,5 +77,22 @@ function lumuhiutaleAnimaatio() {
 
   requestAnimationFrame(lumuhiutaleAnimaatio);
 }
+
+// Napin toiminnot hiutaleiden lisäämiseksi tai vähentämiseksi
+document.getElementById('lisaaHiutaleita').addEventListener('click', () => {
+  if (hiutaleLkm + 50 <= maksimiHiutaleet) {
+    for (let i = 0; i < 50; i++) {
+      hiutaleTaulukko.push(alustus());
+    }
+    hiutaleLkm += 50;
+  }
+});
+
+document.getElementById('vahennaHiutaleita').addEventListener('click', () => {
+  if (hiutaleLkm - 50 >= minimiHiutaleet) {
+    hiutaleTaulukko.splice(0, 50); // Poistetaan taulukon ensimmäiset 50 hiutaletta
+    hiutaleLkm -= 50;
+  }
+});
 
 hiutaleKuva.onload = lumuhiutaleAnimaatio;
