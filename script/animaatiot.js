@@ -9,6 +9,17 @@ const canvas = document.getElementById("lumiCanvas");
 const ctx = canvas.getContext("2d");
 canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
+let hiutaleTaulukko = Array.from({ length: hiutaleLkm }, () => alustus());
+
+const tekstitOnOff = document.getElementById('tekstitOnOff');
+const tekstitkentta = document.getElementById('tekstit');
+const etuala = document.getElementById('etuala');
+const etualaMob = document.getElementById('etuala_mob');
+const container_1 = document.querySelector(".container-1")
+
+let tekstitNakyvissa = true;
+let varjonKoko = 5;
+let suunta = true;
 
 function asetaHiutaleKoko() {
   if (window.innerWidth > 1920) {
@@ -26,8 +37,6 @@ window.addEventListener("resize", () => {
   canvas.height = window.innerHeight;
   asetaHiutaleKoko();
 });
-
-let hiutaleTaulukko = Array.from({ length: hiutaleLkm }, () => alustus());
 
 function alustus() {
   return {
@@ -78,7 +87,7 @@ function lumuhiutaleAnimaatio() {
 }
 
 function suurennaNapit(button) {
-  button.style.transform = "scale(1.3)";
+  button.style.transform = "scale(1.2)";
   setTimeout(() => {
     button.style.transform = "scale(1)";
   }, 100);
@@ -104,6 +113,23 @@ document.getElementById('vahennaHiutaleita').addEventListener('click', () => {
   }
 });
 
+tekstitOnOff.addEventListener('click', () => {
+    suurennaNapit(tekstitOnOff);
+
+    if (tekstitNakyvissa) {
+        tekstitkentta.style.opacity = '0';
+        tekstitOnOff.textContent = 'Näytä etuala';
+        etuala.style.display = "none";
+        etualaMob.style.display = "none";
+    } else {
+        tekstitkentta.style.opacity = '1';
+        tekstitOnOff.textContent = 'Piilota etuala';
+        etuala.style.display = "block";
+        etualaMob.style.display = "block";
+    }
+    tekstitNakyvissa = !tekstitNakyvissa;
+});
+
 function tekstinVari() {
   if (hiutaleLkm > 300) {
     document.body.style.color = 'red';
@@ -111,12 +137,7 @@ function tekstinVari() {
     document.body.style.color = 'white';
   }
 }
-
 hiutaleKuva.onload = lumuhiutaleAnimaatio;
-
-const container_1 = document.querySelector(".container-1")
-let varjonKoko = 5;
-let suunta = true;
 
 function varjoAnimaatio() {
   if (suunta) {

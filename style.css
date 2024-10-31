@@ -157,7 +157,7 @@ body {
     position: fixed;
     bottom: 10px;           
     right: 10px; 
-    width: 275px;
+    width: 285px;
     height: 20px; 
     padding-left: 10px;                
     background-color: rgb(2, 36, 75); 
@@ -232,8 +232,33 @@ body {
         display: block;
     }
 
-    #nappiTausta {
-        width: 295px;
+    #tekstitOnOff {
+        width: 100px;
+        height: 32px;                 
+        font-size: 14px;
+    }
+
+    #lisaaHiutaleita,
+    #vahennaHiutaleita {
+    width: 32px;
+    height: 32px;         
+    font-size: 32px;
+}
+
+
+#lisaaHiutaleita {
+    right: 190px;   
+}
+
+#vahennaHiutaleita {
+    right: 135px;   
+}
+
+
+    #nappiTausta { 
+        width: 330px;
+        height: 30px; 
+        font-size: 14px;
     }
 }
 
