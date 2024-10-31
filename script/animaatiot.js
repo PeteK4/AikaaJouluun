@@ -13,15 +13,19 @@ let hiutaleTaulukko = Array.from({ length: hiutaleLkm }, () => alustus());
 
 const tekstitOnOff = document.getElementById('tekstitOnOff');
 const tekstitkentta = document.getElementById('tekstit');
+const musiikkiOnOff = document.getElementById('musiikkiOnOff');
 const etuala = document.getElementById('etuala');
 const etualaMob = document.getElementById('etuala_mob');
 const container_1 = document.querySelector(".container-1")
 const lisaaNappi = document.getElementById("lisaaHiutaleita")
 const vahennaNappi = document.getElementById("vahennaHiutaleita")
+const musiikki = new Audio('sound/musiikki.mp3');
 
 let tekstitNakyvissa = true;
+let glowTekstiSuunta = true;
+let musiikkiSoi = false;
 let varjonKoko = 5;
-let suunta = true;
+musiikki.loop = true;
 
 function asetaHiutaleKoko() {
   if (window.innerWidth > 1920) {
@@ -96,7 +100,7 @@ function suurennaNapit(nappi) {
 
 document.getElementById('lisaaHiutaleita').addEventListener('click', () => {
   if (hiutaleLkm <= maxHiutaleet) {
-    playSound();
+    nappiAani();
     for (let i = 0; i < 50; i++) {
       hiutaleTaulukko.push(alustus());
     }
@@ -114,7 +118,7 @@ document.getElementById('lisaaHiutaleita').addEventListener('click', () => {
 
 document.getElementById('vahennaHiutaleita').addEventListener('click', () => {
   if (hiutaleLkm >= minHiutaleet) {
-    playSound();
+    nappiAani();
     hiutaleTaulukko.splice(0, 50);
     hiutaleLkm -= 100;
     tekstinVari();
@@ -129,7 +133,7 @@ document.getElementById('vahennaHiutaleita').addEventListener('click', () => {
 });
 
 tekstitOnOff.addEventListener('click', () => {
-    playSound();
+    nappiAani();
     suurennaNapit(tekstitOnOff);
 
     if (tekstitNakyvissa) {
@@ -146,6 +150,22 @@ tekstitOnOff.addEventListener('click', () => {
     tekstitNakyvissa = !tekstitNakyvissa;
 });
 
+musiikkiOnOff.addEventListener('click', () => {
+  suurennaNapit(musiikkiOnOff);
+  soitaKeskeytaMusiikki();
+});
+
+function soitaKeskeytaMusiikki() {
+  if (musiikkiSoi) {
+    musiikki.pause();
+    musiikkiOnOff.textContent = 'Soita 432Hz';
+  } else {
+    musiikki.play();
+    musiikkiOnOff.textContent = 'Keskeytä';
+  }
+  musiikkiSoi = !musiikkiSoi;
+}
+
 function tekstinVari() {
   if (hiutaleLkm > 300) {
     document.body.style.color = 'red';
@@ -155,15 +175,15 @@ function tekstinVari() {
 }
 
 function varjoAnimaatio() {
-  if (suunta) {
+  if (glowTekstiSuunta) {
     varjonKoko += 0.3;
     if (varjonKoko >= 35) {
-      suunta = false;
+      glowTekstiSuunta = false;
     }
   } else {
     varjonKoko -= 0.3;
     if (varjonKoko <= 1) {
-      suunta = true;
+      glowTekstiSuunta = true;
     }
   }
 
@@ -171,7 +191,7 @@ function varjoAnimaatio() {
   requestAnimationFrame(varjoAnimaatio);
 }
 
-function playSound() {
+function nappiAani() {
   const sound = new Audio('sound/nappi.wav');
   sound.play();
 }
