@@ -1,7 +1,7 @@
-let hiutaleLkm = 60;
+let hiutaleLkm = 110;
 let hiutaleKokoSkaalaus = 1;
-const maxHiutaleet = 2310;
-const minimiHiutaleet = 10;
+const maxHiutaleet = 2500;
+const minHiutaleet = 0;
 const hiutaleKuva = new Image();
 hiutaleKuva.src = "./kuva/lumihiutale.webp";
 
@@ -16,6 +16,8 @@ const tekstitkentta = document.getElementById('tekstit');
 const etuala = document.getElementById('etuala');
 const etualaMob = document.getElementById('etuala_mob');
 const container_1 = document.querySelector(".container-1")
+const lisaaNappi = document.getElementById("lisaaHiutaleita")
+const vahennaNappi = document.getElementById("vahennaHiutaleita")
 
 let tekstitNakyvissa = true;
 let varjonKoko = 5;
@@ -85,32 +87,44 @@ function lumuhiutaleAnimaatio() {
   requestAnimationFrame(lumuhiutaleAnimaatio);
 }
 
-function suurennaNapit(button) {
-  button.style.transform = "scale(1.2)";
+function suurennaNapit(nappi) {
+  nappi.style.transform = "scale(1.2)";
   setTimeout(() => {
-    button.style.transform = "scale(1)";
+    nappi.style.transform = "scale(1)";
   }, 100);
 }
 
 document.getElementById('lisaaHiutaleita').addEventListener('click', () => {
-  if (hiutaleLkm + 50 <= maxHiutaleet) {
+  if (hiutaleLkm <= maxHiutaleet) {
     playSound();
     for (let i = 0; i < 50; i++) {
       hiutaleTaulukko.push(alustus());
     }
-    hiutaleLkm += 50;
+    hiutaleLkm += 100;
     tekstinVari();
-    suurennaNapit(document.getElementById('lisaaHiutaleita'));
+    suurennaNapit(lisaaNappi);
+  }
+  if (hiutaleLkm >= minHiutaleet) {
+    vahennaNappi.style.opacity = 1;
+  }
+  if (hiutaleLkm >= maxHiutaleet) {
+    lisaaNappi.style.opacity = 0.4;
   }
 });
 
 document.getElementById('vahennaHiutaleita').addEventListener('click', () => {
-  if (hiutaleLkm - 50 >= minimiHiutaleet) {
+  if (hiutaleLkm >= minHiutaleet) {
     playSound();
     hiutaleTaulukko.splice(0, 50);
-    hiutaleLkm -= 50;
+    hiutaleLkm -= 100;
     tekstinVari();
-    suurennaNapit(document.getElementById('vahennaHiutaleita'));
+    suurennaNapit(vahennaNappi);
+  }
+  if (hiutaleLkm <= minHiutaleet) {
+    vahennaNappi.style.opacity = 0.4;
+  }
+  if (hiutaleLkm <= maxHiutaleet) {
+    lisaaNappi.style.opacity = 1;
   }
 });
 
