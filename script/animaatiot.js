@@ -139,13 +139,27 @@ tekstitOnOff.addEventListener('click', () => {
     if (tekstitNakyvissa) {
         tekstitkentta.style.opacity = '0';
         tekstitOnOff.textContent = 'Näytä etuala';
+        if (window.innerWidth > 1080){
+          etuala.style.display = "block";
+          etualaMob.style.display = "none"; 
+        } else {
+          etuala.style.display = "none"; 
+          etualaMob.style.display = "block"; 
+        }     
         etuala.style.display = "none";
         etualaMob.style.display = "none";
     } else {
         tekstitkentta.style.opacity = '1';
-        tekstitOnOff.textContent = 'Piilota etuala';
+        tekstitOnOff.textContent = 'Piilota etuala';        
         etuala.style.display = "block";
         etualaMob.style.display = "block";
+        if (window.innerWidth > 1080){
+          etuala.style.display = "block";
+          etualaMob.style.display = "none"; 
+        } else {
+          etuala.style.display = "none"; 
+          etualaMob.style.display = "block"; 
+        }       
     }
     tekstitNakyvissa = !tekstitNakyvissa;
 });
@@ -167,7 +181,7 @@ function soitaKeskeytaMusiikki() {
 }
 
 function tekstinVari() {
-  if (hiutaleLkm > 300) {
+  if (hiutaleLkm > 1000) {
     document.body.style.color = 'red';
   } else {
     document.body.style.color = 'white';

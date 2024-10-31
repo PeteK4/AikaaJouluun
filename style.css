@@ -144,7 +144,7 @@ body {
     color: white;            
     text-align: center;
     position: fixed;
-    bottom: 40px;           
+    bottom: 35px;           
     right: 10px;            
     z-index: 5;            
     border: none;
@@ -190,11 +190,11 @@ body {
 
 #nappiTausta {
     bottom: 10px;          
-    width: 285px;
+    width: 230px;
 }
 
 #nappiTausta2 {
-    bottom: 40px;          
+    bottom: 35px;          
     width: 162px;
 }
 
@@ -203,8 +203,8 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
     background-color: rgb(175, 0, 88);  
     color: white;            
     font-size: 24px;
@@ -218,11 +218,11 @@ body {
 }
 
 #lisaaHiutaleita {
-    right: 175px;   
+    right: 150px;   
 }
 
 #vahennaHiutaleita {
-    right: 130px;   
+    right: 120px;   
 }
 
 @media (max-width: 992px) {
@@ -275,24 +275,18 @@ body {
     }
 
     #lisaaHiutaleita {
-        right: 190px;   
+        right: 185px;   
     }
 
     #vahennaHiutaleita {
-        right: 135px;   
+        right: 130px;   
     }
 
 
     #nappiTausta { 
-        width: 340px;
+        width: 305px;
         height: 32px; 
         font-size: 14px;
-    }
-
-    #musiikkiOnOff {
-        bottom: 50px;
-        width: 100px;
-        height: 32px;  
     }
 
     #nappiTausta2 {
@@ -300,6 +294,12 @@ body {
         bottom: 50px;          
         width: 182px;
         font-size: 14px;
+    }
+
+    #musiikkiOnOff {
+        bottom: 50px;
+        width: 100px;
+        height: 32px;  
     }
 }
 
