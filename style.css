@@ -235,7 +235,7 @@ body {
     #tekstitOnOff {
         width: 100px;
         height: 32px;                 
-        font-size: 14px;
+        font-size: 13px;
     }
 
     #lisaaHiutaleita,
@@ -246,18 +246,18 @@ body {
 }
 
 
-#lisaaHiutaleita {
-    right: 190px;   
-}
+    #lisaaHiutaleita {
+        right: 190px;   
+    }
 
-#vahennaHiutaleita {
-    right: 135px;   
-}
+    #vahennaHiutaleita {
+        right: 135px;   
+    }
 
 
     #nappiTausta { 
-        width: 330px;
-        height: 30px; 
+        width: 350px;
+        height: 32px; 
         font-size: 14px;
     }
 }

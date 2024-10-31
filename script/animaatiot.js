@@ -94,11 +94,11 @@ function suurennaNapit(button) {
 
 document.getElementById('lisaaHiutaleita').addEventListener('click', () => {
   if (hiutaleLkm + 50 <= maxHiutaleet) {
+    playSound();
     for (let i = 0; i < 50; i++) {
       hiutaleTaulukko.push(alustus());
     }
     hiutaleLkm += 50;
-    playSound();
     tekstinVari();
     suurennaNapit(document.getElementById('lisaaHiutaleita'));
   }
@@ -106,16 +106,16 @@ document.getElementById('lisaaHiutaleita').addEventListener('click', () => {
 
 document.getElementById('vahennaHiutaleita').addEventListener('click', () => {
   if (hiutaleLkm - 50 >= minimiHiutaleet) {
+    playSound();
     hiutaleTaulukko.splice(0, 50);
     hiutaleLkm -= 50;
-    playSound();
     tekstinVari();
     suurennaNapit(document.getElementById('vahennaHiutaleita'));
   }
 });
 
 tekstitOnOff.addEventListener('click', () => {
-  playSound();
+    playSound();
     suurennaNapit(tekstitOnOff);
 
     if (tekstitNakyvissa) {
