@@ -105,7 +105,7 @@ document.getElementById('lisaaHiutaleita').addEventListener('click', () => {
     suurennaNapit(lisaaNappi);
   }
   if (hiutaleLkm >= minHiutaleet) {
-    vahennaNappi.style.opacity = 1;
+    vahennaNappi.style.opacity = .9;
   }
   if (hiutaleLkm >= maxHiutaleet) {
     lisaaNappi.style.opacity = 0.4;
@@ -124,7 +124,7 @@ document.getElementById('vahennaHiutaleita').addEventListener('click', () => {
     vahennaNappi.style.opacity = 0.4;
   }
   if (hiutaleLkm <= maxHiutaleet) {
-    lisaaNappi.style.opacity = 1;
+    lisaaNappi.style.opacity = .9;
   }
 });
 

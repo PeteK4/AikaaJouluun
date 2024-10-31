@@ -150,6 +150,7 @@ body {
     border: none;
     border-radius: 15px 15px;
     font-size: 12px;
+    opacity: .85;
 }
 
 #nappiTausta {
@@ -168,6 +169,7 @@ body {
     border-radius: 15px 15px;
     font-size: 11px;
     text-align: left;
+    opacity: .95;
 }
 
 #lisaaHiutaleita,
@@ -186,6 +188,7 @@ body {
     z-index: 5;
     border: none;
     border-radius: 50%;
+    opacity: .9;
 }
 
 #lisaaHiutaleita {
@@ -256,7 +259,7 @@ body {
 
 
     #nappiTausta { 
-        width: 350px;
+        width: 340px;
         height: 32px; 
         font-size: 14px;
     }
