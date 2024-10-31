@@ -82,7 +82,6 @@ function lumuhiutaleAnimaatio() {
     );
     ctx.restore();
   });
-
   requestAnimationFrame(lumuhiutaleAnimaatio);
 }
 
@@ -99,6 +98,7 @@ document.getElementById('lisaaHiutaleita').addEventListener('click', () => {
       hiutaleTaulukko.push(alustus());
     }
     hiutaleLkm += 50;
+    playSound();
     tekstinVari();
     suurennaNapit(document.getElementById('lisaaHiutaleita'));
   }
@@ -108,12 +108,14 @@ document.getElementById('vahennaHiutaleita').addEventListener('click', () => {
   if (hiutaleLkm - 50 >= minimiHiutaleet) {
     hiutaleTaulukko.splice(0, 50);
     hiutaleLkm -= 50;
+    playSound();
     tekstinVari();
     suurennaNapit(document.getElementById('vahennaHiutaleita'));
   }
 });
 
 tekstitOnOff.addEventListener('click', () => {
+  playSound();
     suurennaNapit(tekstitOnOff);
 
     if (tekstitNakyvissa) {
@@ -137,7 +139,6 @@ function tekstinVari() {
     document.body.style.color = 'white';
   }
 }
-hiutaleKuva.onload = lumuhiutaleAnimaatio;
 
 function varjoAnimaatio() {
   if (suunta) {
@@ -155,4 +156,11 @@ function varjoAnimaatio() {
   container_1.style.textShadow = `0px -2px ${varjonKoko}px white`;
   requestAnimationFrame(varjoAnimaatio);
 }
+
+function playSound() {
+  const sound = new Audio('sound/nappi.wav');
+  sound.play();
+}
+
+hiutaleKuva.onload = lumuhiutaleAnimaatio;
 varjoAnimaatio();
