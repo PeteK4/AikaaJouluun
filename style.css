@@ -67,7 +67,7 @@ body {
     background-repeat: no-repeat; 
 }
 
-#planeetta {
+#logo {
     display:none; 
     position:fixed;
     top:0;
@@ -75,7 +75,7 @@ body {
     z-index: 6;
     width:100vw;
     height:100vh;
-    background-image:url('./kuva/planeetta.webp');
+    background-image:url('./kuva/logo.webp');
     background-size:cover;
     background-repeat:no-repeat;
     background-position:center;
@@ -115,15 +115,15 @@ body {
     display: none;
 }
 
-#lumiA {
+#staraA {
     animation: rotate 20s linear infinite;
 }     
 
-#lumiB {
+#staraB {
     animation: rotate 10s linear infinite;
 }
 
-#lumiC {
+#staraC {
     animation: rotate 2s linear infinite;
 }
 

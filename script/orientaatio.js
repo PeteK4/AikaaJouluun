@@ -4,13 +4,13 @@ function onkoMobiililaite() {
 
 function tarkistaOrientaatio() {
   const onVaaka = window.matchMedia("(orientation: landscape)").matches;
-  const planeetta = document.getElementById("planeetta");
+  const logo = document.getElementById("logo");
 
   if (onkoMobiililaite()) {
       if (onVaaka) {
-          planeetta.style.display = "block";
+          logo.style.display = "block";
       } else {
-          planeetta.style.display = "none";
+          logo.style.display = "none";
       }
   }
 }

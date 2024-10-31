@@ -10,29 +10,6 @@ const ctx = canvas.getContext("2d");
 canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
 
-const container_1 = document.querySelector(".container-1")
-let varjonKoko = 5;
-let suunta = true;
-
-function varjoAnimaatio() {
-  if (suunta) {
-    varjonKoko += 0.3;
-    if (varjonKoko >= 35) {
-      suunta = false;
-    }
-  } else {
-    varjonKoko -= 0.3;
-    if (varjonKoko <= 5) {
-      suunta = true;
-    }
-  }
-
-  container_1.style.textShadow = `0px -2px ${varjonKoko}px white`;
-  requestAnimationFrame(varjoAnimaatio);
-}
-varjoAnimaatio();
-
-
 function asetaHiutaleKoko() {
   if (window.innerWidth > 1920) {
     hiutaleKokoSkaalaus = 2; 
@@ -136,3 +113,25 @@ function tekstinVari() {
 }
 
 hiutaleKuva.onload = lumuhiutaleAnimaatio;
+
+const container_1 = document.querySelector(".container-1")
+let varjonKoko = 5;
+let suunta = true;
+
+function varjoAnimaatio() {
+  if (suunta) {
+    varjonKoko += 0.3;
+    if (varjonKoko >= 35) {
+      suunta = false;
+    }
+  } else {
+    varjonKoko -= 0.3;
+    if (varjonKoko <= 1) {
+      suunta = true;
+    }
+  }
+
+  container_1.style.textShadow = `0px -2px ${varjonKoko}px white`;
+  requestAnimationFrame(varjoAnimaatio);
+}
+varjoAnimaatio();

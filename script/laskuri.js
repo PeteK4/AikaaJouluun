@@ -29,9 +29,9 @@ function aikaLaskuri() {
     const valiLause = document.getElementById('valiLause')
     const ptms = document.getElementById('ptms')
 
-    const lumiA = document.getElementById('lumiA')
-    const lumiB = document.getElementById('lumiB')
-    const lumiC = document.getElementById('lumiC')
+    const staraA = document.getElementById('staraA')
+    const staraB = document.getElementById('staraB')
+    const staraC = document.getElementById('staraC')
 
     yot.innerHTML = paivatLkm + 1;
     paivat.innerHTML = paivatLkm;
@@ -79,11 +79,11 @@ function aikaLaskuri() {
     if (tunnitLkm == 0) {
         tunnit.style = "display: none"
         tun.style = "display: none"
-        lumiA.style = "display: inline-block"
+        staraA.style = "display: inline-block"
     } else {
         tunnit.style = "display: span"
         tun.style = "display: span"
-         lumiA.style = "display: none"  
+         staraA.style = "display: none"  
     }
 
     if (tunnitLkm == 1) {
@@ -95,11 +95,11 @@ function aikaLaskuri() {
     if (minuutitLkm == 0) {
         minuutit.style = "display: none"
         min.style = "display: none"
-        lumiB.style = "display: inline-block"
+        staraB.style = "display: inline-block"
     } else {
         minuutit.style = "display: span"
         min.style = "display: span"
-        lumiB.style = "display: none"
+        staraB.style = "display: none"
     }
 
     if (minuutitLkm == 1) {
@@ -111,11 +111,11 @@ function aikaLaskuri() {
     if (sekunnitLkm == 0) {
         sekunnit.style = "display: none"
         sek.style = "display: none"
-        lumiC.style = "display: inline-block"
+        staraC.style = "display: inline-block"
     } else {
         sekunnit.style = "display: span"
         sek.style = "display: span"
-        lumiC.style = "display: none"
+        staraC.style = "display: none"
     }
 
     if (sekunnitLkm == 1) {
