@@ -1,5 +1,6 @@
 let hiutaleLkm = 60;
-const maxHiutaleet = 2010;
+let hiutaleKokoSkaalaus = 1;
+const maxHiutaleet = 2310;
 const minimiHiutaleet = 10;
 const hiutaleKuva = new Image();
 hiutaleKuva.src = "./kuva/lumihiutale.webp";
@@ -9,7 +10,28 @@ const ctx = canvas.getContext("2d");
 canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
 
-let hiutaleKokoSkaalaus = 1;
+const container_1 = document.querySelector(".container-1")
+let varjonKoko = 5;
+let suunta = true;
+
+function varjoAnimaatio() {
+  if (suunta) {
+    varjonKoko += 0.3;
+    if (varjonKoko >= 35) {
+      suunta = false;
+    }
+  } else {
+    varjonKoko -= 0.3;
+    if (varjonKoko <= 5) {
+      suunta = true;
+    }
+  }
+
+  container_1.style.textShadow = `0px -2px ${varjonKoko}px white`;
+  requestAnimationFrame(varjoAnimaatio);
+}
+varjoAnimaatio();
+
 
 function asetaHiutaleKoko() {
   if (window.innerWidth > 1920) {
@@ -48,7 +70,7 @@ function lumuhiutaleAnimaatio() {
 
   hiutaleTaulukko.forEach((hiutale) => {
     hiutale.y += hiutale.Y_nopeus;
-    hiutale.x += Math.sin(hiutale.y * hiutale.X_huojuntaNopeus) * hiutale.X_huojuntaKoko;
+    hiutale.x += Math.sin(hiutale.y * hiutale.X_huojuntaNopeus) * hiutale.X_huojuntaKoko - .35;
     hiutale.rotaatio += hiutale.rotaatioNopeus;
 
     if (hiutale.y > canvas.height) {
@@ -91,6 +113,7 @@ document.getElementById('lisaaHiutaleita').addEventListener('click', () => {
       hiutaleTaulukko.push(alustus());
     }
     hiutaleLkm += 50;
+    tekstinVari();
     suurennaNapit(document.getElementById('lisaaHiutaleita'));
   }
 });
@@ -99,8 +122,17 @@ document.getElementById('vahennaHiutaleita').addEventListener('click', () => {
   if (hiutaleLkm - 50 >= minimiHiutaleet) {
     hiutaleTaulukko.splice(0, 50);
     hiutaleLkm -= 50;
+    tekstinVari();
     suurennaNapit(document.getElementById('vahennaHiutaleita'));
   }
 });
+
+function tekstinVari() {
+  if (hiutaleLkm > 300) {
+    document.body.style.color = 'red';
+  } else {
+    document.body.style.color = 'white';
+  }
+}
 
 hiutaleKuva.onload = lumuhiutaleAnimaatio;
