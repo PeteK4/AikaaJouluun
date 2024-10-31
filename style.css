@@ -195,7 +195,7 @@ body {
 
 #nappiTausta2 {
     bottom: 40px;          
-    width: 165px;
+    width: 162px;
 }
 
 #lisaaHiutaleita,
@@ -245,7 +245,7 @@ body {
     }
 
     .container-1 {
-        margin-top: -80px !important;
+        margin-top: -110px !important;
         font-size: 2.5em;
     }
     
@@ -298,7 +298,7 @@ body {
     #nappiTausta2 {
         height: 32px; 
         bottom: 50px;          
-        width: 175px;
+        width: 182px;
         font-size: 14px;
     }
 }

@@ -192,8 +192,8 @@ function varjoAnimaatio() {
 }
 
 function nappiAani() {
-  const sound = new Audio('sound/nappi.wav');
-  sound.play();
+  const nappiAani = new Audio('sound/nappi.mp3');
+  nappiAani.play();
 }
 
 hiutaleKuva.onload = lumuhiutaleAnimaatio;
