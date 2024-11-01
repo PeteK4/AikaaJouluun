@@ -71,7 +71,7 @@ function aikaLaskuri() {
     }
 
     if (paivatLkm == 1) {
-         pva.innerHTML = " päivä&nbsp"
+         pva.innerHTML = " päivä&nbsp;"
     } else {
         pva.innerHTML = " päivää"
     }
@@ -87,7 +87,7 @@ function aikaLaskuri() {
     }
 
     if (tunnitLkm == 1) {
-        tun.innerHTML = " tunti&nbsp"
+        tun.innerHTML = " tunti&nbsp;"
     } else {
         tun.innerHTML = " tuntia"
     }
@@ -119,7 +119,7 @@ function aikaLaskuri() {
     }
 
     if (sekunnitLkm == 1) {
-        sek.innerHTML = " sekunti&nbsp&nbsp"
+        sek.innerHTML = " sekunti&nbsp;"
     } else {
         sek.innerText = " sekuntia"
     }
