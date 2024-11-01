@@ -3,7 +3,7 @@ let hiutaleKokoSkaalaus = 1;
 const maxHiutaleet = 3500;
 const minHiutaleet = 0;
 const hiutaleKuva = new Image();
-hiutaleKuva.src = "./kuva/lumihiutale.webp";
+hiutaleKuva.src = "./images/lumihiutale.webp";
 
 const canvas = document.getElementById("lumiCanvas");
 const ctx = canvas.getContext("2d");

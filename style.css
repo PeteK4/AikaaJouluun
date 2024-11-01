@@ -63,7 +63,7 @@ body {
     z-index: 6;
     width:100vw;
     height:100vh;
-    background-image:url('./kuva/logo.webp');
+    background-image:url('./images/logo.webp');
     background-size:cover;
     background-repeat:no-repeat;
     background-position:center;
