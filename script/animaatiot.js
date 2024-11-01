@@ -1,6 +1,6 @@
 let hiutaleLkm = 110;
 let hiutaleKokoSkaalaus = 1;
-const maxHiutaleet = 2500;
+const maxHiutaleet = 3500;
 const minHiutaleet = 0;
 const hiutaleKuva = new Image();
 hiutaleKuva.src = "./kuva/lumihiutale.webp";
