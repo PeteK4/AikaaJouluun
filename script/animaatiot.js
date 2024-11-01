@@ -172,7 +172,7 @@ musiikkiOnOff.addEventListener('click', () => {
 function soitaKeskeytaMusiikki() {
   if (musiikkiSoi) {
     musiikki.pause();
-    musiikkiOnOff.textContent = 'Soita 432Hz';
+    musiikkiOnOff.textContent = 'Soita';
   } else {
     musiikki.play();
     musiikkiOnOff.textContent = 'Keskeytä';
