@@ -44,7 +44,6 @@ body {
 #etuala_mob {
     position: fixed; 
     z-index: 3; 
-    width: 210vh; 
     height: 100vh; 
     background-size: cover; 
     background-repeat: no-repeat;
@@ -54,11 +53,13 @@ body {
     display: block;
     top: 10;
     left: 0;
+    width: 210vh; 
 }
 
 #etuala_mob {
     display: none;
     top: 0;
+    left: 0;
     width: 91vh;
 }
 
@@ -233,7 +234,7 @@ body {
     #etuala_mob{
         display: block;
     }
-    
+
     .container-1 {
         margin: -100px 0 20px 0;
         font-size: 2.5em;
