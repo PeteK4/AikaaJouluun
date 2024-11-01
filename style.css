@@ -106,26 +106,26 @@ body {
 }
 
 #staraA {
-    margin: 0 0 10px -30px;
+    margin: -24px 0 10px -30px;
     animation: rotate 20s linear infinite;
 }     
 
 #staraB {
-    margin: 0 10px;
+    margin: -24px 0;
     animation: rotate 10s linear infinite;
 }
 
 #staraC {
-    margin: 0 10px;
+    margin: -24px 10px;
     animation: rotate 2s linear infinite;
 }
 
 @keyframes rotate {
     from {
-        transform: translateY(12px) rotate(0deg);
+        transform: translateX(-20px) translateY(12px) rotate(0deg);
     }
     to {
-        transform: translateY(0px) rotate(360deg);
+        transform: translateX(-20px) translateY(12px) rotate(360deg);
     }
 }
 
@@ -251,7 +251,7 @@ body {
     #staraA,
     #staraB,
     #staraC {
-        margin: 0;
+        margin: 0 0 18px 0;
     }     
 
     #tekstitOnOff {
