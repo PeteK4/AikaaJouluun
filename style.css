@@ -10,6 +10,16 @@ body {
     user-select: none;
 }
 
+#lumiCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 2; 
+    pointer-events: none;
+}
+
 #tausta,
 #tausta_mob {
     position: fixed; 
@@ -17,7 +27,7 @@ body {
     left: 0;
     z-index: 1; 
     width: 210vh; 
-    height: 100vh; 
+    height: 100vh;  
     background-size: cover; 
     background-repeat: no-repeat;
 }
@@ -28,16 +38,6 @@ body {
 
 #tausta_mob {
     display: none;
-}
-
-#lumiCanvas {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: 2; 
-    pointer-events: none;
 }
 
 #etuala,
@@ -51,28 +51,29 @@ body {
 }
 
 #etuala {
+    display: block;
     top: 10;
     left: 0;
 }
 
 #etuala_mob {
-    display: none; 
+    display: none;
     top: 0;
     width: 91vh;
 }
 
 #logo {
-    display:none; 
-    position:fixed;
+    display: none; 
+    position: fixed;
     top :0;
     left: 0;
     z-index: 6;
     width:100vw;
     height:100vh;
     background-image:url('./images/logo.webp');
-    background-size:cover;
-    background-repeat:no-repeat;
-    background-position:center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
 }
 
 .container-1,
@@ -223,18 +224,16 @@ body {
         height: 75vh;
     }
 
-    #tausta_mob {
-        display: block;
-    }
-    
+    #tausta,
     #etuala {
         display: none;
     }
 
-    #etuala_mob {
-        display: block; 
+    #tausta_mob,
+    #etuala_mob{
+        display: block;
     }
-
+    
     .container-1 {
         margin: -100px 0 20px 0;
         font-size: 2.5em;
