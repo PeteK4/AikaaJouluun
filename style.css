@@ -164,7 +164,8 @@ body {
 }
 
 #nappiTausta,
-#nappiTausta2  {
+#nappiTausta2,
+#nappiTausta3 {
     display: block;
     position: fixed;
     right: 10px; 
@@ -189,6 +190,11 @@ body {
 #nappiTausta2 {
     bottom: 35px;          
     width: 162px;
+}
+
+#nappiTausta3 {
+    bottom: 60px;          
+    width: 100px;
 }
 
 #lisaaHiutaleita,
@@ -218,6 +224,39 @@ body {
 #vahennaHiutaleita {
     right: 150px;   
 }
+
+#lippuFin {
+    background-image: url('./images/flag_fin.webp');
+    background-size: cover;
+    display: block;
+    width: 34px;                       
+    height: 16px;
+    position: fixed;      
+    right: 50px;            
+    bottom: 62px;
+    z-index: 5;         
+    border: none;   
+    border-radius: 40%;
+    opacity: .85;
+    cursor: pointer;
+}
+
+#lippuCan {
+    background-image: url('./images/flag_can.webp');
+    background-size: cover;
+    display: block;
+    width: 34px;  
+    height: 16px;                      
+    position: fixed;      
+    right: 10px;     
+    bottom: 62px;       
+    z-index: 5;        
+    border: none;       
+    border-radius:40%;
+    opacity: .85;
+    cursor: pointer;
+}
+
 
 @media (max-width: 992px) {
 
@@ -298,11 +337,35 @@ body {
         font-size: 14px;
     }
 
+    #nappiTausta3 {
+        height: 32px; 
+        bottom: 90px;          
+        width: 120px;
+        font-size: 14px;
+    }
+
     #musiikkiOnOff {
         bottom: 50px;
         width: 100px;
         height: 32px;  
     }
+
+    #lippuFin {
+        bottom: 95px;
+        right: 60px;
+    }
+
+    #lippuCan {
+        bottom: 95px;
+        right: 10px;
+    }
+
+    #lippuFin,
+    #lippuCan {
+        width: 44px;  
+        height: 22px; 
+    }
+
 }
 
 @media (min-width: 1921px) {

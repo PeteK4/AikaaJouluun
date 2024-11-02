@@ -20,6 +20,8 @@ const container_1 = document.querySelector(".container-1")
 const lisaaNappi = document.getElementById("lisaaHiutaleita")
 const vahennaNappi = document.getElementById("vahennaHiutaleita")
 const hyvaaJoulua = document.getElementById('hyvaaJoulua')
+const suomiNappi = document.getElementById("lippuFin")
+const kanadaNappi = document.getElementById("lippuCan")
 const musiikki = new Audio('sound/musiikki.mp3');
 
 let tekstitNakyvissa = true;
@@ -211,6 +213,26 @@ function nappiAani() {
   const nappiAani = new Audio('sound/nappi.mp3');
   nappiAani.play();
 }
+
+function vaihdaSivua(url) {
+  const nappi = url === "index_eng.html" ? kanadaNappi : suomiNappi;
+  setTimeout(() => {
+    nappiAani();
+    suurennaNapit(nappi);
+    setTimeout(() => {
+      window.location.href = url;
+    }, 50);
+  }, 50);
+}
+
+
+kanadaNappi.addEventListener("click", function() {
+  vaihdaSivua("index_eng.html");
+});
+
+suomiNappi.addEventListener("click", function() {
+  vaihdaSivua("index.html");
+});
 
 hiutaleKuva.onload = lumuhiutaleAnimaatio;
 glowAnimaatio();
