@@ -32,11 +32,14 @@ musiikki.loop = true;
 
 function asetaHiutaleKoko() {
   if (window.innerWidth > 1920) {
-    hiutaleKokoSkaalaus = 2; 
+    hiutaleKokoSkaalaus = 2;
+    staraOff = .9
   } else if (window.innerWidth > 1080) {
     hiutaleKokoSkaalaus = 1.5;
+    staraOff = .9
   } else { 
-    hiutaleKokoSkaalaus = 1; 
+    hiutaleKokoSkaalaus = 1;
+    staraOff = .85
   }
 }
 
@@ -234,6 +237,7 @@ suomiNappi.addEventListener("click", function() {
   vaihdaSivua("index.html");
 });
 
+/*
 const piirtoKuva = new Image();
 piirtoKuva.src = "./images/stara.gif";
 
@@ -260,8 +264,8 @@ document.addEventListener("mousemove", function(ruutu) {
 function maalaa(event) {
     const windowHeight = window.innerHeight;
     const windowWidth = window.innerWidth;
-    const lowerThreshold = windowHeight * 0.9;
-    const rightThreshold = windowWidth * 0.9;
+    const lowerThreshold = windowHeight * staraOff
+    const rightThreshold = windowWidth * .97
 
     if (event.clientY > lowerThreshold || event.clientX > rightThreshold) {
         return;
@@ -280,6 +284,7 @@ function maalaa(event) {
         document.body.removeChild(gif);
     }, 400);
 }
+*/
 
 hiutaleKuva.onload = lumuhiutaleAnimaatio;
 glowAnimaatio();
