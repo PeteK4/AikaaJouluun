@@ -233,5 +233,52 @@ suomiNappi.addEventListener("click", function() {
   vaihdaSivua("index.html");
 });
 
+const piirtoKuva = new Image();
+piirtoKuva.src = "./images/stara.gif";
+
+const kuvaStyle = {
+    position: "absolute",
+    width: "80px",
+};
+
+let pensseli = false;
+document.addEventListener("mousedown", function(ruutu) {
+    pensseli = true;
+    maalaa(ruutu);
+});
+
+document.addEventListener("mouseup", function() {
+    pensseli = false;
+});
+document.addEventListener("mousemove", function(ruutu) {
+    if (pensseli) {
+        maalaa(ruutu);
+    }
+});
+
+function maalaa(event) {
+    const windowHeight = window.innerHeight;
+    const windowWidth = window.innerWidth;
+    const lowerThreshold = windowHeight * 0.9;
+    const rightThreshold = windowWidth * 0.9;
+
+    if (event.clientY > lowerThreshold || event.clientX > rightThreshold) {
+        return;
+    }
+
+    const gif = document.createElement("img");
+    gif.src = piirtoKuva.src;
+    Object.assign(gif.style, kuvaStyle);
+    gif.style.left = (event.clientX - gif.width / 2.5) + "px";
+    gif.style.top = (event.clientY - gif.height / 2.5) + "px";
+    gif.style.zIndex = "8";
+    gif.draggable = false;
+    document.body.appendChild(gif);
+
+    setTimeout(function () {
+        document.body.removeChild(gif);
+    }, 400);
+}
+
 hiutaleKuva.onload = lumuhiutaleAnimaatio;
 glowAnimaatio();
