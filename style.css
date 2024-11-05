@@ -300,7 +300,7 @@ body {
     #staraA,
     #staraB,
     #staraC {
-        margin: 0 0 18px 0;
+        margin: 0 0 18px 0 !important;
     }     
 
     #tekstitOnOff {

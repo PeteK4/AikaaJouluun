@@ -175,7 +175,7 @@ musiikkiOnOff.addEventListener('click', () => {
 function soitaKeskeytaMusiikki() {
   if (musiikkiSoi) {
     musiikki.pause();
-    musiikkiOnOff.textContent = 'Soita';
+    musiikkiOnOff.textContent = 'Toista';
   } else {
     musiikki.play();
     musiikkiOnOff.textContent = 'Keskeytä';
