@@ -89,7 +89,7 @@ body {
 
 .container-1 {
     margin: 100px 0 50px 0 ;
-    font-size: 6em;
+    font-size: 10em !important;
 }
 
 .container-2 {
@@ -225,15 +225,18 @@ body {
     right: 150px;   
 }
 
-#lippuFin {
-    background-image: url('./images/flag_fin.webp');
+#lippuFin,
+#lippuEng {
+    font-size: 12px;
+    color: white;  
+    background-color: rgb(175, 0, 88);  
     background-size: cover;
     display: block;
     width: 34px;                       
-    height: 16px;
+    height: 20px;
     position: fixed;      
     right: 50px;            
-    bottom: 62px;
+    bottom: 61px;
     z-index: 5;         
     border: none;   
     border-radius: 40%;
@@ -241,21 +244,14 @@ body {
     cursor: pointer;
 }
 
-#lippuCan {
-    background-image: url('./images/flag_can.webp');
-    background-size: cover;
-    display: block;
-    width: 34px;  
-    height: 16px;                      
-    position: fixed;      
-    right: 10px;     
-    bottom: 62px;       
-    z-index: 5;        
-    border: none;       
-    border-radius:40%;
-    opacity: .85;
-    cursor: pointer;
+#lippuFin {
+    right: 50px;
 }
+
+#lippuEng {
+    right: 10px;
+}
+
 
 
 @media (max-width: 992px) {
@@ -317,15 +313,15 @@ body {
     }
 
     #lisaaHiutaleita {
-        right: 140px;   
+        right: 135px;   
     }
 
     #vahennaHiutaleita {
-        right: 200px;   
+        right: 185px;   
     }
 
     #nappiTausta { 
-        width: 315px;
+        width: 300px;
         height: 32px; 
         font-size: 14px;
     }
@@ -350,22 +346,20 @@ body {
         height: 32px;  
     }
 
-    #lippuFin {
-        bottom: 95px;
-        right: 65px;
+    #lippuFin,
+    #lippuEng {
+        width: 38px;  
+        height: 32px; 
+        bottom: 90px;
     }
 
-    #lippuCan {
-        bottom: 95px;
+    #lippuFin {
+        right: 60px;
+    }
+
+    #lippuEng {
         right: 10px;
     }
-
-    #lippuFin,
-    #lippuCan {
-        width: 44px;  
-        height: 22px; 
-    }
-
 }
 
 @media (min-width: 1921px) {

@@ -21,7 +21,7 @@ const lisaaNappi = document.getElementById("lisaaHiutaleita")
 const vahennaNappi = document.getElementById("vahennaHiutaleita")
 const hyvaaJoulua = document.getElementById('hyvaaJoulua')
 const suomiNappi = document.getElementById("lippuFin")
-const kanadaNappi = document.getElementById("lippuCan")
+const englantiNappi = document.getElementById("lippuEng")
 const musiikki = new Audio('sound/musiikki.mp3');
 
 let tekstitNakyvissa = true;
@@ -33,13 +33,10 @@ musiikki.loop = true;
 function asetaHiutaleKoko() {
   if (window.innerWidth > 1920) {
     hiutaleKokoSkaalaus = 2;
-    staraOff = .9
   } else if (window.innerWidth > 1080) {
     hiutaleKokoSkaalaus = 1.5;
-    staraOff = .9
   } else { 
     hiutaleKokoSkaalaus = 1;
-    staraOff = .85
   }
 }
 
@@ -218,7 +215,7 @@ function nappiAani() {
 }
 
 function vaihdaSivua(url) {
-  const nappi = url === "index_eng.html" ? kanadaNappi : suomiNappi;
+  const nappi = url === "index_eng.html" ? englantiNappi : suomiNappi;
   setTimeout(() => {
     nappiAani();
     suurennaNapit(nappi);
@@ -229,7 +226,7 @@ function vaihdaSivua(url) {
 }
 
 
-kanadaNappi.addEventListener("click", function() {
+englantiNappi.addEventListener("click", function() {
   vaihdaSivua("index_eng.html");
 });
 
@@ -237,7 +234,7 @@ suomiNappi.addEventListener("click", function() {
   vaihdaSivua("index.html");
 });
 
-/*
+
 const piirtoKuva = new Image();
 piirtoKuva.src = "./images/stara.gif";
 
@@ -264,7 +261,7 @@ document.addEventListener("mousemove", function(ruutu) {
 function maalaa(event) {
     const windowHeight = window.innerHeight;
     const windowWidth = window.innerWidth;
-    const lowerThreshold = windowHeight * staraOff
+    const lowerThreshold = windowHeight * .8
     const rightThreshold = windowWidth * .97
 
     if (event.clientY > lowerThreshold || event.clientX > rightThreshold) {
@@ -284,7 +281,7 @@ function maalaa(event) {
         document.body.removeChild(gif);
     }, 400);
 }
-*/
+
 
 hiutaleKuva.onload = lumuhiutaleAnimaatio;
 glowAnimaatio();
