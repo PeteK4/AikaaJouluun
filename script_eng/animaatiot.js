@@ -1,3 +1,4 @@
+document.addEventListener('DOMContentLoaded', () => {
 let hiutaleLkm = 110;
 let hiutaleKokoSkaalaus = 1;
 const maxHiutaleet = 3500;
@@ -28,15 +29,19 @@ let tekstitNakyvissa = true;
 let glowTekstiSuunta = true;
 let musiikkiSoi = false;
 let varjonKoko = 5;
+let staraOff = .9
 musiikki.loop = true;
 
 function asetaHiutaleKoko() {
   if (window.innerWidth > 1920) {
     hiutaleKokoSkaalaus = 2;
+    staraOff = .92
   } else if (window.innerWidth > 1080) {
-    hiutaleKokoSkaalaus = 1.5;
+    hiutaleKokoSkaalaus = 1.5
+    staraOff = .9
   } else { 
     hiutaleKokoSkaalaus = 1;
+    staraOff = .8
   }
 }
 
@@ -261,7 +266,7 @@ document.addEventListener("mousemove", function(ruutu) {
 function maalaa(event) {
     const windowHeight = window.innerHeight;
     const windowWidth = window.innerWidth;
-    const lowerThreshold = windowHeight * .8
+    const lowerThreshold = windowHeight * staraOff
     const rightThreshold = windowWidth * .97
 
     if (event.clientY > lowerThreshold || event.clientX > rightThreshold) {
@@ -285,3 +290,4 @@ function maalaa(event) {
 
 hiutaleKuva.onload = lumuhiutaleAnimaatio;
 glowAnimaatio();
+});

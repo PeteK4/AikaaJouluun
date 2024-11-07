@@ -1,3 +1,4 @@
+document.addEventListener('DOMContentLoaded', () => {
 function aikaLaskuri() {
     const nytHetki = new Date();
     const kuluvaVuosi = nytHetki.getFullYear();
@@ -127,3 +128,4 @@ function aikaLaskuri() {
 
 setInterval(aikaLaskuri, 1000); 
 aikaLaskuri();
+});

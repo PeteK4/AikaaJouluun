@@ -1,3 +1,4 @@
+document.addEventListener('DOMContentLoaded', () => {
 function onkoMobiililaite() {
   return /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 }
@@ -17,3 +18,4 @@ function tarkistaOrientaatio() {
 
 tarkistaOrientaatio();
 window.addEventListener("resize", tarkistaOrientaatio);
+});

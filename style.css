@@ -39,6 +39,7 @@ body {
 
 #tausta_mob {
     display: none;
+    pointer-events: none;
 }
 
 #etuala,
@@ -48,6 +49,7 @@ body {
     height: 100vh; 
     background-size: cover; 
     background-repeat: no-repeat;
+    pointer-events: none;
 }
 
 #etuala {
@@ -89,7 +91,7 @@ body {
 
 .container-1 {
     margin: 100px 0 50px 0 ;
-    font-size: 10em !important;
+    font-size: 10em;
 }
 
 .container-2 {
