@@ -23,7 +23,7 @@ const vahennaNappi = document.getElementById("vahennaHiutaleita")
 const hyvaaJoulua = document.getElementById('hyvaaJoulua')
 const suomiNappi = document.getElementById("lippuFin")
 const englantiNappi = document.getElementById("lippuEng")
-const musiikki = new Audio('sound/musiikki.mp3');
+const musiikki = new Audio('sound/musiikki1.mp3');
 
 let tekstitNakyvissa = true;
 let glowTekstiSuunta = true;
