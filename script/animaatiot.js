@@ -19,6 +19,7 @@ const etualaMob = document.getElementById('etuala_mob');
 const container_1 = document.querySelector(".container-1")
 const lisaaNappi = document.getElementById("lisaaHiutaleita")
 const vahennaNappi = document.getElementById("vahennaHiutaleita")
+const hyvaaJoulua = document.getElementById('hyvaaJoulua')
 const musiikki = new Audio('sound/musiikki.mp3');
 
 let tekstitNakyvissa = true;
@@ -188,7 +189,7 @@ function tekstinVari() {
   }
 }
 
-function varjoAnimaatio() {
+function glowAnimaatio() {
   if (glowTekstiSuunta) {
     varjonKoko += 0.3;
     if (varjonKoko >= 35) {
@@ -202,7 +203,8 @@ function varjoAnimaatio() {
   }
 
   container_1.style.textShadow = `0px -2px ${varjonKoko}px white`;
-  requestAnimationFrame(varjoAnimaatio);
+  hyvaaJoulua.style.textShadow = `0px -2px ${varjonKoko}px white`;
+  requestAnimationFrame(glowAnimaatio);
 }
 
 function nappiAani() {
@@ -211,4 +213,4 @@ function nappiAani() {
 }
 
 hiutaleKuva.onload = lumuhiutaleAnimaatio;
-varjoAnimaatio();
+glowAnimaatio();
